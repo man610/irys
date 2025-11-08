@@ -2,7 +2,7 @@ import { UnsupportedMediaTypeException } from '@nestjs/common';
 import { MulterOptions } from '@nestjs/platform-express/multer/interfaces/multer-options.interface';
 
 export function customMulterOptions(
-  fileSize: number = 100 * 100 * 1024,
+  fileSize: number = 100 * 1024,
 ): MulterOptions {
   return {
     limits: {
