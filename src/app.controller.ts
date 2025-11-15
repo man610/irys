@@ -3,9 +3,10 @@ import {
   Get,
   Post,
   UploadedFile,
+  UploadedFiles,
   UseInterceptors,
 } from '@nestjs/common';
-import { FileInterceptor } from '@nestjs/platform-express';
+import { FileInterceptor, FilesInterceptor } from '@nestjs/platform-express';
 import { ApiBody, ApiConsumes } from '@nestjs/swagger';
 import { AppService } from './app.service';
 import { customMulterOptions } from './multer.options';
@@ -24,16 +25,19 @@ export class AppController {
     schema: {
       type: 'object',
       properties: {
-        file: {
-          type: 'string',
-          format: 'binary',
+        files: {
+          type: 'array',
+          items: {
+            type: 'string',
+            format: 'binary',
+          },
         },
       },
     },
   })
-  @UseInterceptors(FileInterceptor('file', customMulterOptions()))
+  @UseInterceptors(FilesInterceptor('files', 25, customMulterOptions()))
   @Post('upload')
-  uploadFile(@UploadedFile() file: Express.Multer.File) {
-    return this.appService.uploadFile(file);
+  uploadFile(@UploadedFiles() files: Express.Multer.File[]) {
+    return this.appService.uploadFile(files);
   }
 }
